@@ -57,7 +57,8 @@ if (process.env.NODE_ENV === 'production') {
   app.use(express.static(path.join(__dirname, '../public')));
 
   // Catch all handler: send back React's index.html file for client-side routing
-  app.get('*', (req, res) => {
+  // Use '/*' to avoid path-to-regexp parsing issues with '*' on some setups
+  app.get('/*', (req, res) => {
     res.sendFile(path.join(__dirname, '../public/index.html'));
   });
 } else {
